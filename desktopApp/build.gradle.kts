@@ -1,3 +1,4 @@
+import com.sun.imageio.plugins.jpeg.JPEG.vendor
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 
 plugins {
@@ -23,6 +24,23 @@ compose.desktop {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "com.amonteiro.a06_ynov_kmp"
             packageVersion = "1.0.0"
+
+            description = "Une application météo"
+            vendor = "totOdev"
+
+            windows {
+                shortcut = true
+                menu = true
+                // Icône pour l'application et l'installateur
+                //iconFile.set(project.file("src/commonMain/composeResources/drawable/my_icone.ico"))
+            }
+            macOS {
+                dockName = "WeatherApp"
+            }
+            linux {
+                shortcut = true
+            }
         }
+
     }
 }
